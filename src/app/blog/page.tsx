@@ -1,0 +1,3 @@
+import Link from 'next/link';import {SiteNav} from '@/components/site-nav';import {journalPosts} from '@/data/portfolio';
+export const metadata={title:'Developer journal'};
+export default function Page(){return <><SiteNav/><main id="main-content" className="detail-page page-width"><Link className="back-link" href="/#journal">← Portfolio</Link><h1>Developer journal</h1><p className="lead">Stories and notes from learning and building software.</p><div className="archive-grid journal-list">{journalPosts.map(p=><Link key={p.slug} href={`/blog/${p.slug}`}><span className="eyebrow">{p.category} · {p.readTime}</span><h3>{p.title}</h3><p>{p.excerpt}</p><span className="text-link">Read story →</span></Link>)}</div></main></>}
